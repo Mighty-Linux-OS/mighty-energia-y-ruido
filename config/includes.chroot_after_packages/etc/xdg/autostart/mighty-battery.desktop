@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Mighty battery profiles
+Exec=/usr/bin/python3 /usr/local/share/mighty/energy/battery.py
+OnlyShowIn=GNOME;
+NoDisplay=true

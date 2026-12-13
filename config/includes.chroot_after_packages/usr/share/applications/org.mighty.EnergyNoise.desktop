@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Energy and noise
+Name[es]=Energía y ruido
+Comment=Choose system energy profiles
+Comment[es]=Elegir perfiles de energía del sistema
+Exec=/usr/local/bin/mighty-energy
+Icon=mighty-energy
+NoDisplay=true
+Terminal=false
+Categories=System;Settings;
+StartupNotify=true

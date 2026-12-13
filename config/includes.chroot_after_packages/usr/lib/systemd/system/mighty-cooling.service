@@ -1,0 +1,15 @@
+[Unit]
+Description=Mighty timed ASUS CPU fan override
+Conflicts=sleep.target
+Before=sleep.target
+
+[Service]
+Type=exec
+RuntimeDirectory=mighty-cooling
+RuntimeMaxSec=310
+ExecStart=/usr/bin/python3 -I /usr/local/share/mighty/energy/fan.py start
+ExecStopPost=/usr/bin/python3 -I /usr/local/share/mighty/energy/fan.py restore
+NoNewPrivileges=true
+ProtectHome=true
+ProtectSystem=strict
+PrivateTmp=true
