@@ -1,0 +1,36 @@
+name: Build and test
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check and build
+        run: |
+          set -eu
+          export PYTHONDONTWRITEBYTECODE=1
+          mkdir -p output
+          python3 -m unittest discover -s tests -v
+          python3 -m compileall -q app
+          cmp app/energy/mighty-cooling.service config/includes.chroot_after_packages/usr/lib/systemd/system/mighty-cooling.service
+          tar czf output/energy.tar.gz -C config/includes.chroot_after_packages .
+          (cd output && sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: github.event_name != 'pull_request'
+        with:
+          name: build-${{ github.sha }}
+          path: output/
+          if-no-files-found: error
+          retention-days: 3
